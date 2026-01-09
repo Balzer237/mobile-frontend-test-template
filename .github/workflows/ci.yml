@@ -4,7 +4,7 @@ name: Flutter CI
 
 on:
   push:
-    branches: [ main]
+    branches: [ main, feature/dashboard ]
   pull_request:
     branches: [ main ]
 
