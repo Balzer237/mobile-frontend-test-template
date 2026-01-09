@@ -17,7 +17,6 @@ void main() {
   ];
 
   group('Tests du widget SalesLineChart', () {
-
     // testWidgets('Doit afficher les statistiques de légende à gauche', (WidgetTester tester) async {
     //   await tester.pumpWidget(
     //     MaterialApp(
