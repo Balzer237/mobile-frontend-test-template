@@ -1,0 +1,36 @@
+# CI workflow frontend (optionnel)
+name: Flutter CI
+
+
+on:
+  push:
+    branches: [ main, feature/dashboard ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Récupère le code source
+      - uses: actions/checkout@v4
+
+      # 2. Installe Flutter
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.0'
+          cache: true
+
+      # 3. Récupère les dépendances
+      - name: Install dependencies
+        run: flutter pub get
+
+      # 4. Vérifie le formatage
+      - name: Verify formatting
+        run: flutter format --set-exit-if-changed .
+
+      # 5. Exécute les tests
+      - name: Run tests
+        run: flutter test
